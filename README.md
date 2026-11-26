@@ -1,6 +1,8 @@
-# Movie Mood
-<img width="1517" height="821" alt="image" src="https://github.com/user-attachments/assets/8528d91c-e4ce-4407-9554-02b8a9912d9f" />
-<img width="507" height="632" alt="image" src="https://github.com/user-attachments/assets/668f2b95-11b4-4e7a-a209-e017350a24cd" />
+<img width="1776" height="855" alt="Screenshot 2026-11-26 202649" src="https://github.com/user-attachments/assets/38c29296-a270-4b71-947b-d8d6c76490cf" />
+<img width="1332" height="867" alt="Screenshot 2026-11-26 203047" src="https://github.com/user-attachments/assets/eeb6d86d-71e8-43ac-b777-f3d6c0c53191" />
+
+
+
 
 
 
