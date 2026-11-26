@@ -1,8 +1,32 @@
 @import "tailwindcss";
 
-html, body {
-    background-color: #000000;
-    font-family: "Josefin Sans", sans-serif;
-    font-optical-sizing: auto;
-};
+:root {
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  scroll-behavior: smooth;
+  background: #f7f5f0;
+}
 
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+::selection {
+  color: #fff8ef;
+  background: #d66a4c;
+}

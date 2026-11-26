@@ -1,40 +1,28 @@
 import type { MovieDetail } from "./types";
-import { Star } from 'lucide-react';
+import { Star } from "lucide-react";
 
 interface MovieCardProps {
   movie: MovieDetail;
 }
 
-const MovieCard = ({ movie }: MovieCardProps) => {
-  return (
-    <article className="bg-[#1F1F1F] rounded-xl overflow-hidden hover:shadow-sm shadow-teal-300 transition-all duration-300">
-      <div className="relative aspect-[2/2.8]">
-        {movie.poster ? (
-          <img
-            src={movie.poster}
-            alt={`Poster for ${movie.title}`}
-            loading="lazy"
-            className="w-full h-full object-cover hover:scale-104 transition-all duration-400"
-          />
-        ) : (
-          <div className="w-full h-full bg-gray-200 flex items-center justify-center text-gray-500">
-            No poster available
-          </div>
-        )}
+const MovieCard = ({ movie }: MovieCardProps) => (
+  <article className="group overflow-hidden rounded-xl border border-[#e7e2d9] bg-white transition-transform duration-300 hover:-translate-y-1">
+    <div className="aspect-[2/2.8] overflow-hidden bg-[#ebe8e1]">
+      {movie.poster ? (
+        <img src={movie.poster} alt={`Poster for ${movie.title}`} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+      ) : (
+        <div className="flex h-full items-center justify-center px-4 text-center font-serif text-sm text-[#918b80]">Poster unavailable</div>
+      )}
+    </div>
+    <div className="p-3 sm:p-4">
+      <h3 className="line-clamp-2 font-serif text-base leading-snug text-[#24231f] sm:text-lg">{movie.title}</h3>
+      <div className="mt-2 flex items-center justify-between gap-2 text-xs text-[#918b80]">
+        <span>{movie.year > 0 ? movie.year : "Year unknown"}</span>
+        <span className="inline-flex items-center gap-1 text-[#b96d32]"><Star size={13} className="fill-current" />{movie.rating.toFixed(1)}</span>
       </div>
-      <div className="p-3">
-        <h2 className="font-bold text-lg text-center">{movie.title}</h2>
-        <p className="text-sm text-gray-400 flex flex-col">
-          {movie.year > 0 ? movie.year : "Year unknown"}
-          <div className="flex gap-1 mt-2">
-            <Star className="text-yellow-400 fill-yellow-400" size={15} />
-          {movie.rating.toFixed(1)}
-          </div>
-        </p>
-        <p className="text-xs mt-2 line-clamp-2">{movie.synopsis}</p>
-      </div>
-    </article>
-  );
-};
+      <p className="mt-3 line-clamp-3 text-xs leading-5 text-[#6f6b63]">{movie.synopsis}</p>
+    </div>
+  </article>
+);
 
 export default MovieCard;
