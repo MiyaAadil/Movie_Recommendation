@@ -4,6 +4,20 @@ interface DetailRequest {
   titles: string[];
 }
 
+interface TmdbMovieResult {
+  title?: string;
+  name?: string;
+  poster_path?: string | null;
+  release_date?: string;
+  first_air_date?: string;
+  vote_average?: number;
+  overview?: string;
+}
+
+interface TmdbSearchResponse {
+  results?: TmdbMovieResult[];
+}
+
 interface MovieDetail {
   title: string;
   poster: string;
@@ -11,16 +25,6 @@ interface MovieDetail {
   rating: number;
   synopsis: string;
 }
-
-interface DetailSuccess {
-  movies: MovieDetail[];
-}
-
-interface DetailError {
-  error: string;
-}
-
-type DetailResponse = DetailSuccess | DetailError;
 
 async function fetchMovie(title: string): Promise<MovieDetail | null> {
   const searchUrl = `https://api.themoviedb.org/3/search/multi?query=${encodeURIComponent(
@@ -33,13 +37,13 @@ async function fetchMovie(title: string): Promise<MovieDetail | null> {
     },
   });
 
-  const data = await response.json();
+  const data = (await response.json()) as TmdbSearchResponse;
   const result = data.results?.[0];
 
   if (!result) return null;
 
   return {
-    title: result.title || result.name,
+    title: result.title || result.name || title,
     poster: result.poster_path
       ? `https://image.tmdb.org/t/p/w500${result.poster_path}`
       : "",
@@ -51,7 +55,7 @@ async function fetchMovie(title: string): Promise<MovieDetail | null> {
 
 export default async function handler(
   req: VercelRequest,
-  res: VercelResponse<DetailResponse>
+  res: VercelResponse
 ) {
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });

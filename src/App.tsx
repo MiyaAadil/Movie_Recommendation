@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { ArrowDown, ArrowRight, Clapperboard, Search, Sparkles } from "lucide-react";
+import { ArrowRight, Clapperboard, Search } from "lucide-react";
 import type { MovieDetail, AppStatus } from "./types";
 import MovieCard from "./MovieCard";
 

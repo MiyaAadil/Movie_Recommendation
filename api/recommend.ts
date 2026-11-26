@@ -4,16 +4,6 @@ interface RecommendRequest {
   text: string;
 }
 
-interface RecommendSuccess {
-  titles: string[];
-}
-
-interface RecommendError {
-  error: string;
-}
-
-type RecommendResponse = RecommendSuccess | RecommendError;
-
 interface GroqResponse {
   choices?: Array<{
     message?: {
@@ -27,7 +17,7 @@ interface GroqResponse {
 
 export default async function handler(
   req: VercelRequest,
-  res: VercelResponse<RecommendResponse>
+  res: VercelResponse
 ) {
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });
